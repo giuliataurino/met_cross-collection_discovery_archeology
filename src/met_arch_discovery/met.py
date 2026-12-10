@@ -36,6 +36,8 @@ def people_in(s: str) -> list[str]:
     names = [x.strip() for x in m.group(1).split("/")] if m else []
     for m in re.finditer(r"(?:Gift|Bequest|Collection|Purchase)[^,;]*?\bof (?:the )?(?:Estate of )?([A-Z][A-Za-z.' -]+?)(?:,|;|$| Collection| Gift)", s):
         names.append(m.group(1).strip())
+    for m in re.finditer(r"\b(?:The )?([A-Z][A-Za-z.' -]+?) Collection\b", s):  # "The Cesnola Collection", "Theodore M. Davis Collection"
+        names.append(m.group(1).strip())
     out = []
     for n in names:
         last = re.sub(r"^(Earl of|Lord|Mrs?\.|Dr\.|Sir)\s+", "", n).split()[-1] if n.split() else ""

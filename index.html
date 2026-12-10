@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Met excavation archives: links to Egyptian, Greek and Roman Art</title>
+<meta name="description" content="Records from five Met archives (Kharga Oasis excavations, Howard Carter, Arthur Weigall, Ernst Herzfeld, D. Cady Eaton) linked to Egyptian Art and Greek and Roman Art objects.">
+<style>/* The archive discovery site: the same tokens and site bar as the two semantic-mapping sites. */
+
+:root{color-scheme:dark;
+--bg:light-dark(#fbf8f1,#262626);--panel:light-dark(#ffffff,#2f2f2f);--ink:light-dark(#3b3b3b,#ecebe8);--mute:light-dark(#655d55,#b8b2aa);--head:light-dark(#675647,#e3bd90);
+--line:light-dark(#e6dfd0,#454340);--clay:light-dark(#1f6b5b,#4fc1a6);--ochre:light-dark(#ac7845,#e0b072);--right:light-dark(#35261e,#ecebe8);
+--soft:light-dark(#f3eee3,#363533);--none:light-dark(#e6e0d4,#4b4946);
+--glaze:var(--bg);--glazeInk:var(--ink);--bone:var(--ink);--terra:var(--clay);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--sans);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:24px}
+p{margin:0;max-width:68ch}a{color:var(--clay)}code{font-family:var(--mono);font-size:.88em}
+.band{background:var(--glaze);color:var(--ink);padding:clamp(30px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:auto;display:flex;flex-direction:column;gap:22px}
+.band p{color:var(--mute)}.lede{font-size:18px}
+.meander{height:14px;background:repeating-linear-gradient(90deg,var(--terra) 0 2px,transparent 2px 14px),linear-gradient(var(--terra),var(--terra)) bottom/100% 2px no-repeat,linear-gradient(var(--terra),var(--terra)) top/100% 2px no-repeat;opacity:.8}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tool{display:flex;flex-direction:column;gap:12px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.tool:hover,.tool:focus-visible{border-color:var(--terra);transform:translateY(-2px)}.tool:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.tool .q{color:var(--clay);font-size:15px}.tool p{color:var(--mute);font-size:15px}.tool .go{margin-top:auto;color:var(--terra);font-weight:600}
+.tool .tag{align-self:flex-start;font-size:12.5px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--mute)}
+main{max-width:1180px;margin:auto;padding:clamp(28px,4vw,52px) max(5vw,16px) 64px;display:flex;flex-direction:column;gap:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.cols section{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+pre{margin:4px 0 0;background:var(--soft);padding:12px 14px;border-radius:6px;overflow-x:auto;font:13.5px/1.5 var(--mono)}
+.note{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){.tool{transition:none}.tool:hover{transform:none}}
+
+/* ---- minimal layer: shared by every page of the site ---- */
+body{font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}
+h1,h2{font-family:var(--serif)!important;color:var(--head);font-weight:400;letter-spacing:-.01em;line-height:1.15}
+h3{font-family:var(--sans)!important;font-weight:600;letter-spacing:0;line-height:1.3;font-size:15.5px}
+h1{font-size:clamp(30px,3.6vw,42px)}h2{font-size:clamp(22px,2.4vw,28px)}
+.kicker{color:var(--clay)!important;text-transform:uppercase;letter-spacing:.08em;font-size:12px!important;font-weight:600}
+code,.mono,pre,kbd{font-family:var(--mono)}
+a{color:var(--clay);text-underline-offset:2px;text-decoration-thickness:1px}
+.meander{display:none!important}
+header.hero,header.band,header.frieze{background:var(--bg)!important;color:var(--ink);border-bottom:1px solid var(--line)}
+header.hero p,header.band p,header.frieze p,header.frieze .note{color:var(--ink)}
+.lede{font-size:17.5px!important;line-height:1.6}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.sitebar{border-bottom:1px solid var(--line);background:var(--bg);font-family:var(--sans)}
+.sitebar .sb-in{max-width:1240px;margin:auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;padding:12px max(5vw,16px)}
+.sitebar .sb-brand{color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:17px;margin-right:auto}
+.sitebar .sb-brand::before{content:"";display:inline-block;width:10px;height:10px;background:var(--clay);margin-right:9px;vertical-align:1px}
+.sitebar .sb-brand span{color:var(--mute);font-weight:400}
+.sitebar nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.sitebar nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:1px solid transparent}
+.sitebar nav a:hover{color:var(--ink)}.sitebar nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+header.sitebar{display:block!important;padding:0!important;position:static!important;gap:0!important;border-bottom:1px solid var(--line)!important}
+.sitebar nav{position:static!important;border:0!important;background:none!important;z-index:auto!important}
+.sitebar nav a{min-height:0!important;padding:4px 0!important;font-weight:400!important;border-bottom:1px solid transparent!important}
+.sitebar nav a[aria-current=page]{border-bottom:2px solid var(--clay)!important;color:var(--ink)!important}
+nav .scroll a{border-bottom-width:2px}nav .scroll a[aria-current]{border-color:var(--clay)}
+.figs b,.st b{color:var(--ink)!important;font-family:var(--serif)!important;font-weight:400!important}.st.warn b{color:var(--clay)!important}
+.tool .q{color:var(--ink)!important;font-weight:500}
+.tool h3{font-family:var(--serif)!important;font-weight:400;font-size:21px}
+button,.btn,input,select,.card,.fig,.tool,.pipe,.figs,.diag,.todo,.stackbar,.banner,pre{border-radius:2px!important}
+.btn.p,.frieze button:not(.ghost):not(:disabled){background:var(--clay)!important;color:#10201c!important}
+.frieze input,.frieze select{background:var(--panel)!important;border:1px solid var(--line)}
+@media(max-width:600px){.sitebar .sb-in{gap:6px 16px}.sitebar nav{gap:4px 14px}}
+
+/* survey and vector pages */
+.band{padding-left:0!important;padding-right:0!important}.band .wrap{max-width:1240px;box-sizing:border-box;padding:0 max(5vw,16px)}.fmain{box-sizing:border-box}.rfigs{max-width:none}
+.rfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+.rfigs div{background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:2px}.rfigs b{font:400 30px/1.1 var(--serif);color:var(--head)}.rfigs span{font-size:13.5px;color:var(--mute)}
+.fmain{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 40px;display:flex;flex-direction:column;gap:44px}
+.fmain section{display:flex;flex-direction:column;gap:14px}.fmain section>p{max-width:860px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px}.fcols p{font-size:15px;max-width:none}
+.fcands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.fcand,.fcard{border:1px solid var(--line);background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.fcand h3,.fcard h3{font:600 15.5px var(--sans)!important;color:var(--ink)!important;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.frow{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(60px,1fr) auto;gap:4px 12px;align-items:center;font-size:14px}.frow>.note{grid-column:1/-1;margin-top:-2px;font-size:12.5px}
+.fbar{display:inline-block;height:7px;background:var(--none);min-width:60px;width:100%;max-width:220px;vertical-align:middle}.fbar i{display:block;height:100%;background:var(--clay)}.fbar.top i{background:var(--ochre)}
+.fnote{border-left:3px solid var(--ochre);background:var(--soft);padding:12px 16px;font-size:15px;max-width:860px}
+.ftab{width:100%;border-collapse:collapse;font-size:14px}.ftab th{text-align:left;font-weight:600;color:var(--mute);font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}.ftab td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.ftab .r{text-align:right}.ftab td .fbar{width:90px}
+.ftab td.note{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cov{display:flex;flex-direction:column;gap:14px}#cov .fcard{overflow-x:auto}
+.frole{font-size:12px;padding:2px 8px;background:var(--soft);white-space:nowrap}.frole.core{background:var(--clay);color:#10201c}.frole.supporting{background:var(--ochre);color:#2a1d0c}.frole.structured,.frole.exact,.frole.link,.frole.image{border:1px solid var(--line)}.frole.exclude,.frole.sparse{color:var(--mute)}
+.fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px}
+.fheat{overflow-x:auto}.fheat table{border-collapse:collapse;font-size:11.5px}.fheat th{font-weight:500;text-align:right;padding:2px 6px;white-space:nowrap;color:var(--ink)}.fheat th.fv{height:110px;vertical-align:bottom;padding:0}.fheat th.fv span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);padding:4px 0}
+.fheat td{width:26px;height:24px;text-align:center;color:var(--ink);font-family:var(--mono);font-size:10.5px;border:1px solid var(--bg)}
+.fhist{display:flex;align-items:flex-end;gap:4px;height:150px;padding-bottom:18px}.fhist div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}.fhist i{display:block;width:100%;background:var(--clay)}.fhist span{position:absolute;bottom:-18px;font-size:11.5px;color:var(--mute)}
+.fprof{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:12.5px;padding:5px 0;border-top:1px solid var(--line)}.fprof code{font-size:11.5px;background:var(--soft);padding:1px 5px;margin:0 2px 2px 0;display:inline-block}
+.vtab{max-width:980px}.vab{grid-template-columns:minmax(220px,1fr) minmax(80px,1.4fr) auto}
+.vmapwrap{position:relative;height:min(76vh,720px);border:1px solid var(--line)}#vmap{width:100%;height:100%;display:block;background:#1b1b1b;cursor:grab}
+.vtip{position:absolute;max-width:240px;background:var(--ink);color:var(--bg);padding:7px 10px;font-size:13px;display:flex;flex-direction:column;gap:2px;pointer-events:none}.vtip span{opacity:.8;font-size:12px}
+.vleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.vleg i{display:inline-block;width:9px;height:9px;margin-right:6px}
+.rfoot{max-width:1240px;margin:auto;padding:22px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}.rfoot p{max-width:none}
+html{scroll-padding-top:56px}
+nav.secnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent)!important;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)!important}
+nav.secnav .in{max-width:1240px;margin:auto;display:flex;gap:4px 24px;padding:0 max(5vw,16px)!important;overflow-x:auto;flex-wrap:nowrap}
+nav.secnav a.l{flex:none;color:var(--mute)!important;font-size:14px!important;padding:11px 0 9px!important;border-bottom:2px solid transparent!important;text-decoration:none}
+nav.secnav a.l:hover{color:var(--ink)!important}nav.secnav a.totop{margin-left:auto}
+.vtip[hidden]{display:none!important}
+
+.st{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;white-space:nowrap}
+.st.exact{background:rgba(79,193,166,.22);color:var(--clay)}.st.strong{background:rgba(79,193,166,.12);color:var(--clay)}
+.st.context{background:rgba(224,176,114,.18);color:var(--ochre)}.st.possible,.st.suggested{background:var(--soft);color:var(--mute)}
+.ev{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin:2px 3px 0 0;color:var(--mute)}
+.sub{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:14px 16px}
+.card h3{font-size:19px;margin-bottom:4px}.card .note{margin:4px 0}
+.cbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--none);margin:8px 0 4px}
+.cbar i{display:block;height:100%}.cbar .exact{background:var(--clay)}.cbar .strong{background:#7fd8c1}.cbar .context{background:var(--ochre)}.cbar .possible,.cbar .suggested{background:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair img{width:84px;height:84px;object-fit:cover;border-radius:4px;float:left;margin:0 10px 4px 0;background:var(--soft)}
+.lk{border-top:1px solid var(--line);padding:12px 0}.lk .why{margin-top:6px;font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.filters select,.filters input{background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit;font-size:14px}
+@media (max-width:700px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+<header class="sitebar"><div class="sb-in"><a class="sb-brand" href="index.html">Met excavation archives <span>· Egyptian, Greek and Roman Art</span></a><nav aria-label="Site"><a href="index.html" aria-current="page">Overview</a><a href="docs/links.html">Links</a><a href="https://giuliataurino.github.io/met_semantic_mapping_d10/">Egyptian Art mapping</a><a href="https://giuliataurino.github.io/paa_met_semantic_mapping/">Greek and Roman Art mapping</a></nav></div></header>
+<header class="band"><div class="wrap">
+ <h1>Excavation archives linked to the Met's objects</h1>
+ <p class="lede">Five archives in the Met's digital collections record how ancient objects were found, bought and studied: the Museum's own excavations in the Kharga Oasis, and the papers of Howard Carter, Arthur Weigall, Ernst Herzfeld and D. Cady Eaton. This site reads every record of those archives and links each one to the Egyptian Art and Greek and Roman Art objects it concerns, saying for each link what the two have in common.</p>
+ <div class="rfigs" id="figs"></div>
+</div></header>
+<nav class="top secnav" aria-label="On this page"><div class="in"><a class="l" href="#archives">The archives</a><a class="l" href="#people">People in both</a><a class="l" href="#method">How links are made</a><a class="l" href="#tests">Tests</a><a class="l" href="#next">Next steps</a><a class="l totop" href="#top">↑ Top</a></div></nav>
+<main class="fmain">
+ <section id="archives"><p class="kicker">Part 1</p><h2>The archives</h2>
+  <p id="archFinding">Each archive, with how many of its records are linked to an object and how firm those links are. The colours follow the classes explained in Part 3.</p>
+  <div class="cards" id="cards"><p class="note">The links are made by the repository's <b>Discover links</b> GitHub Action; results appear here after its first run.</p></div>
+ </section>
+ <section id="people"><p class="kicker">Part 2</p><h2>People in both</h2>
+  <p>Excavators and donors named in the archives who also appear in the Met's records of the objects, as excavator (the Excavation field) or as donor (the credit line). These are the connections between whole groups: Carter's notes and the objects from his excavations, Weigall's letters and Theodore M. Davis's finds.</p>
+  <div id="peopleTable"></div>
+ </section>
+ <section id="method"><p class="kicker">Part 3</p><h2>How links are made</h2>
+  <div class="fcols">
+   <p><b>Reading the records.</b> Each archive record (a letter, a notebook, a photograph, a plan) is read for accession numbers, site names, tomb and burial numbers, people, rulers and dates. Site names come from the Met's own Subregion field and, for Egyptian Art, from the Wikidata names they were matched to in the <a href="https://giuliataurino.github.io/met_semantic_mapping_d10/docs/reconciliation.html">vocabulary reconciliation</a>, so "Deir el-Bahari" in a letter finds the Met's "Deir el-Bahri".</p>
+   <p><b>What counts as evidence.</b> A record and an object are linked when they share an accession number, a site, a tomb or locus at that site, a person (an excavator or a donor), the years of the excavation, or a ruler. Text similarity, from a sentence-embedding model, ranks the objects that share the same evidence; for photographs, CLIP image similarity between the photograph and the object's image is added when it is well above that of random pairs.</p>
+   <p><b>Classes.</b> <span class="st exact">exact</span> the record cites the object's accession number. <span class="st strong">strong</span> the same site and tomb, or the same site, excavator and season, shared by a few objects only. <span class="st context">context</span> the same site and one more piece of evidence, or a strong link shared by many objects: the record is then about a whole excavation season, and the objects shown are the closest examples. <span class="st possible">possible</span> a shared person with close descriptions. <span class="st suggested">suggested</span> no shared name at all, only very similar descriptions; these are kept few and are unchecked.</p>
+  </div>
+ </section>
+ <section id="tests"><p class="kicker">Part 4</p><h2>Tests</h2>
+  <p>Two checks on the method. First, the exact links (an accession number in the record) give a test set: the accession number is hidden, and the test asks whether the other evidence still finds the object and how high it ranks it. Second, linked pairs should describe each other more closely, in text and in images, than random pairs do.</p>
+  <div id="testsOut"></div>
+ </section>
+ <section id="next"><p class="kicker">Part 5</p><h2>Next steps</h2>
+  <div class="fcols">
+   <p><b>Read the documents.</b> Most records are described only by a title and a box and folder number. The full text of letters and notebooks (by OCR of the IIIF images) would give many more site names, object descriptions and numbers.</p>
+   <p><b>Other departments.</b> The Kharga records concern objects now in Medieval Art, and Herzfeld's papers objects in Ancient Near Eastern and Islamic Art. Adding those departments' records would link most of these archives' records.</p>
+   <p><b>Check by hand.</b> A sample of strong and context links, checked against the documents, would measure how often each class is right and set the thresholds.</p>
+  </div>
+ </section>
+</main>
+<footer class="rfoot"><p>Built by <code>src/met_arch_discovery/pipeline.py</code> in the <b>Discover links</b> GitHub Action, from the Met's CONTENTdm (OAI-PMH and IIIF) and the department snapshots published by <a href="https://github.com/giuliataurino/met_semantic_mapping_d10">met_semantic_mapping_d10</a> and <a href="https://github.com/giuliataurino/paa_met_semantic_mapping">paa_met_semantic_mapping</a>. <span id="when"></span></p></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US'),pc=v=>(100*v).toFixed(0)+'%';
+const CL=['exact','strong','context','possible','suggested'],CLN={exact:'exact',strong:'strong',context:'context',possible:'possible',suggested:'suggested'};
+const DEPT={10:'Egyptian Art',13:'Greek and Roman Art'};
+fetch('docs/data/links/summary.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(S=>{
+ const A=S.archives,ks=Object.keys(A),sum=f=>ks.reduce((a,k)=>a+f(A[k]),0);
+ const recs=sum(a=>a.records),rl=sum(a=>a.records_linked),ex=sum(a=>a.by_class.exact||0),st=sum(a=>a.by_class.strong||0);
+ $('figs').innerHTML=[[fmt(recs),'archive records read'],[fmt(rl),'records linked to an object'],[fmt(sum(a=>a.objects_linked)),'objects linked'],[fmt(ex),'exact links'],[fmt(st),'strong links']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+ const ord=ks.slice().sort((a,b)=>A[b].records_linked/A[b].records-A[a].records_linked/A[a].records);
+ $('archFinding').textContent=`${fmt(rl)} of ${fmt(recs)} records (${pc(rl/recs)}) are linked to at least one object. ${A[ord[0]].short} is the most connected (${pc(A[ord[0]].records_linked/A[ord[0]].records)} of its records), ${A[ord[ord.length-1]].short} the least (${pc(A[ord[ord.length-1]].records_linked/A[ord[ord.length-1]].records)}). Each card gives the archive's size, its most common kinds of record, and the sites and people its records name most often.`;
+ $('cards').innerHTML=ks.map(k=>{const a=A[k],n=a.links||1;return `<div class="card"><h3>${esc(a.short)}</h3>
+  <p class="note">${fmt(a.records)} record${a.records===1?'':'s'} · ${esc(a.formats.slice(0,3).map(f=>f[0]||'undescribed').join(', '))}</p>
+  <div class="cbar">${CL.map(c=>`<i class="${c}" style="width:${100*(a.by_class[c]||0)/n}%" title="${c}: ${a.by_class[c]||0}"></i>`).join('')}</div>
+  <p class="note">${fmt(a.records_linked)} record${a.records_linked===1?'':'s'} linked to ${fmt(a.objects_linked)} object${a.objects_linked===1?'':'s'}: ${CL.filter(c=>a.by_class[c]).map(c=>`${fmt(a.by_class[c])} ${c}`).join(', ')||'none'}${Object.keys(a.by_department).length?` · ${Object.entries(a.by_department).map(([d,v])=>`${DEPT[d]} ${fmt(v)}`).join(', ')}`:''}</p>
+  ${a.top_sites.length?`<p class="note">Sites named: ${a.top_sites.slice(0,5).map(([s,v])=>`${esc(s)} (${fmt(v)})`).join(', ')}</p>`:''}
+  ${a.top_people.length?`<p class="note">People named: ${a.top_people.slice(0,5).map(([s,v])=>`${esc(s)} (${fmt(v)})`).join(', ')}</p>`:''}
+  <p class="note"><a href="docs/links.html?archive=${k}">Browse its links</a> · <a href="https://libmma.contentdm.oclc.org/digital/collection/${a.alias}/search">The archive on CONTENTdm</a></p></div>`}).join('');
+ const P=S.people.filter(p=>p.objects);
+ $('peopleTable').innerHTML=P.length?`<table class="ftab"><thead><tr><th>Archive</th><th>Person</th><th class="r">Records naming them</th><th class="r">Met objects</th><th>As</th></tr></thead><tbody>${P.map(p=>`<tr><td>${esc(A[p.archive]?.short||p.archive)}</td><td><b>${esc(p.person)}</b></td><td class="r mono">${fmt(p.records)}</td><td class="r mono">${fmt(p.objects)}<span class="sub">${Object.entries(p.by_department).map(([d,v])=>`${DEPT[d]} ${fmt(v)}`).join(', ')}</span></td><td class="note">${p.as.map(([x,v])=>`${esc(x)} (${fmt(v)})`).join('; ')}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No person is named in both.</p>';
+ const T=S.tests,o=[];
+ if(T.accession_hidden){const h=T.accession_hidden;o.push(`<p><b>Accession number hidden.</b> Of ${fmt(h.links)} exact links, ${fmt(h.found)} (${pc(h.found/h.links)}) are still found from the other evidence; the object is ranked first in ${fmt(h.top1)} and in the top five in ${fmt(h.top5)} cases${h.median_rank?` (median rank ${h.median_rank})`:''}. ${h.found&&h.top5/h.found<0.5?'Without the number, the other evidence usually places a record in the right excavation group but not on the right object.':'Without the number, the other evidence still usually ranks the right object near the top.'}</p>`)}
+ if(T.text_by_class){o.push(`<p><b>Text similarity.</b> Random record–object pairs average ${T.text_random.mean}; linked pairs average ${Object.entries(T.text_by_class).map(([c,v])=>`${v} (${c})`).join(', ')}.</p>`)}
+ if(T.image){const g=T.image;o.push(`<p><b>Images.</b> ${fmt(g.photographs)} photographs were compared with the images of their linked objects (${fmt(g.links_compared)} pairs). Random pairs average ${g.random_mean}; a link gets image evidence above ${g.threshold}, which ${fmt(g.links_with_image_evidence)} links reach. Mean similarity by class: ${Object.entries(g.mean_by_class).map(([c,v])=>`${c} ${v}`).join(', ')}.</p>`)}
+ $('testsOut').innerHTML=o.join('')||'<p class="note">No exact links yet, so no test.</p>';
+ $('when').textContent=`Generated ${S.generated}; text model ${S.models.text}, image model ${S.models.image}.`;
+}).catch(()=>{});
+</script>
+</body>
+</html>
