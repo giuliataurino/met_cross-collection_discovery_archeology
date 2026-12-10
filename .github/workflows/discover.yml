@@ -1,0 +1,54 @@
+# Harvests the five archive collections from the Met's CONTENTdm (OAI-PMH), links their records to Egyptian Art and
+# Greek and Roman Art objects (published by the two semantic-mapping repositories), checks the links with text and
+# image similarity, and publishes docs/data for the site. Runs weekly, by hand, and when the code changes.
+name: Discover links
+on:
+  workflow_dispatch:
+    inputs:
+      harvest:
+        description: "Harvest the archives again (otherwise reuse the published records)"
+        type: boolean
+        default: true
+      images:
+        description: "Compare photographs with object images (CLIP)"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "17 6 * * 1"
+  push:
+    branches: [main]
+    paths: [".github/workflows/discover.yml", "src/met_arch_discovery/**"]
+permissions:
+  contents: write
+concurrency:
+  group: discover
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (CPU-only PyTorch keeps this small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install sentence-transformers numpy pillow requests pytest
+      - run: make test
+      - name: Harvest, link and check
+        run: |
+          args=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.harvest }}" = "false" ]; then args="$args --no-harvest"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.images }}" = "false" ]; then args="$args --no-images"; fi
+          PYTHONPATH=src python -m met_arch_discovery.pipeline $args
+      - name: Commit if the results changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Archive links: $(jq '[.archives[].links] | add' docs/data/links/summary.json) links"
+          git pull --rebase origin main
+          git push
