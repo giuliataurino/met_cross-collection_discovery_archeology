@@ -34,7 +34,8 @@ from collections import Counter, defaultdict
 
 STOP_SITES = {"egypt", "unknown", "provenance unknown", "lower egypt", "upper egypt", "middle egypt", "deir", "temple",
               "tomb", "north", "south", "east", "west", "said", "said to be from", "probably", "eastern desert",
-              "western desert", "nubia", "delta", "memphite region", "thebes", "giza"}
+              "western desert", "nubia", "delta", "memphite region", "thebes", "giza",
+              "nuri"}  # Nuri (Sudan) is also a common personal name in the Herzfeld papers
 REGIONAL = {"thebes", "giza", "memphite region", "nubia", "delta", "fayum"}
 LOCUS = re.compile(r"\b(?:(TT|KV|WV|MMA|K|BB|DB|QV)\s?-?\s?(\d{1,4}[A-Za-z]?)|(?:Tomb|Pit|Burial|Chamber|Shaft|Grave|Chapel|House)\s+"
                    r"(?:No\.?\s*)?([0-9]{1,4}[A-Za-z]?|[A-Z]{1,2}\b|[IVXL]{1,6}\b)|(?:Tomb|Burial|Chapel|Mastaba|Pyramid) of ([A-Z][a-z]+(?:[ -](?:[A-Z][a-z]+|[IVX]{1,4}\b))?))")

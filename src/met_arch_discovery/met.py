@@ -27,7 +27,8 @@ ORGS = {"Museum", "Fund", "Anonymous", "Rogers", "Harkness", "Subscription", "So
         "Foundation", "Club", "Institute", "University", "College", "Library", "Expedition", "Exploration", "Antiquities",
         "Sardis", "Egypt", "America", "Friends", "Council", "Department", "Government", "Collection", "Gift", "Exchange",
         "Excavations", "Excavation", "House", "Court", "Archaeology", "Love", "Graves", "White", "Hill", "Street", "Hall",
-        "Church", "Temple", "Field", "Stone", "Green", "Young", "King", "Rich", "Cook", "Wood", "Bell", "Bay", "Abraham"}
+        "Church", "Temple", "Field", "Stone", "Green", "Young", "King", "Rich", "Cook", "Wood", "Bell", "Bay", "Abraham",
+        "Family", "Estate", "Heirs", "Children", "Memory", "Honor", "Sons", "Brothers"}
 
 
 def people_in(s: str) -> list[str]:
@@ -43,7 +44,7 @@ def people_in(s: str) -> list[str]:
     out = []
     for n in names:
         last = re.sub(r"^(Earl of|Lord|Mrs?\.|Dr\.|Sir)\s+", "", n).split()[-1] if n.split() else ""
-        if len(last) > 2 and not last.isupper() and last not in ORGS:
+        if len(last) > 2 and last[0].isupper() and not last.isupper() and last not in ORGS:
             out.append(last)
     return list(dict.fromkeys(out))
 

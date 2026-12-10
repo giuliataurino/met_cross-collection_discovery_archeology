@@ -193,7 +193,7 @@ def main() -> None:
                   "by_department": dict(Counter(str(l["dept"]) for l in Lc)),
                   "groups": len({(objs_site[l["object"]], objs_ex[l["object"]]) for l in Lc}),
                   "records_with_similar": len({l["record"] for l in L if l["class"] == "suggested"}),
-                  "formats": Counter(r["format"].split(";")[0] for r in R).most_common(6),
+                  "formats": Counter((r["format"].split(";")[-1].strip() or "undescribed") for r in R).most_common(6),  # the kind, not the extent
                   "top_sites": Counter(s for r, f in zip(recs, feats) if r["archive"] == k for s in f["sites"]).most_common(8),
                   "top_people": Counter(p for r, f in zip(recs, feats) if r["archive"] == k for p in f["persons"]).most_common(8)}
     (LINKS / "summary.json").write_text(json.dumps({
