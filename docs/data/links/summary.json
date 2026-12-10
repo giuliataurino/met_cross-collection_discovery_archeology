@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-10",
- "minutes": 17.3,
+ "minutes": 25.6,
  "departments": {
   "10": {
    "name": "Egyptian Art",
@@ -13,22 +13,23 @@
    "objects": 22979
   }
  },
- "vocabulary": false,
+ "vocabulary": true,
  "archives": {
   "kharga": {
    "name": "Excavations of the Late Roman and Early Byzantine Sites in the Kharga Oasis",
    "short": "Kharga Oasis excavations",
    "alias": "p16028coll10",
    "records": 2496,
-   "records_linked": 52,
-   "objects_linked": 48,
-   "links": 336,
+   "records_linked": 93,
+   "objects_linked": 103,
+   "links": 385,
    "by_class": {
     "context": 276,
-    "possible": 60
+    "suggested": 109
    },
    "by_department": {
-    "10": 336
+    "10": 376,
+    "13": 9
    },
    "formats": [
     [
@@ -66,6 +67,10 @@
      16
     ],
     [
+     "el-Deir",
+     8
+    ],
+    [
      "Tarif",
      8
     ],
@@ -84,12 +89,8 @@
    ],
    "top_people": [
     [
-     "Excavations",
-     453
-    ],
-    [
      "Winlock",
-     257
+     253
     ],
     [
      "Burton",
@@ -97,23 +98,27 @@
     ],
     [
      "Jones",
-     17
+     14
     ],
     [
      "Wilkinson",
-     13
-    ],
-    [
-     "House",
      11
     ],
     [
-     "White",
-     7
+     "Maspero",
+     3
     ],
     [
-     "Graves",
-     7
+     "Lythgoe",
+     1
+    ],
+    [
+     "Robinson",
+     1
+    ],
+    [
+     "Lacau",
+     1
     ]
    ]
   },
@@ -122,15 +127,15 @@
    "short": "Howard Carter Papers",
    "alias": "p16028coll24",
    "records": 424,
-   "records_linked": 33,
-   "objects_linked": 60,
-   "links": 137,
+   "records_linked": 19,
+   "objects_linked": 51,
+   "links": 115,
    "by_class": {
-    "possible": 34,
-    "context": 103
+    "context": 106,
+    "suggested": 9
    },
    "by_department": {
-    "10": 137
+    "10": 115
    },
    "formats": [
     [
@@ -161,7 +166,7 @@
    "top_sites": [
     [
      "Luxor (el-Uqsur)",
-     56
+     16
     ],
     [
      "Valley of the Kings",
@@ -172,15 +177,15 @@
      6
     ],
     [
-     "Aswan (Syene)",
-     3
-    ],
-    [
      "Alexandria",
-     3
+     2
     ],
     [
      "Tell el-Belamun (Diospolis Inferior)",
+     2
+    ],
+    [
+     "Deir el-Bahri",
      2
     ],
     [
@@ -199,23 +204,11 @@
     ],
     [
      "Carnarvon",
-     100
-    ],
-    [
-     "Hill",
-     16
+     20
     ],
     [
      "Lacau",
-     13
-    ],
-    [
-     "Taylor",
-     10
-    ],
-    [
-     "James",
-     9
+     6
     ],
     [
      "Smith",
@@ -223,7 +216,19 @@
     ],
     [
      "Lythgoe",
-     5
+     3
+    ],
+    [
+     "Robinson",
+     2
+    ],
+    [
+     "Blumenthal",
+     2
+    ],
+    [
+     "Burton",
+     1
     ]
    ]
   },
@@ -232,16 +237,15 @@
    "short": "Arthur Weigall Papers",
    "alias": "p16028coll22",
    "records": 934,
-   "records_linked": 64,
-   "objects_linked": 109,
-   "links": 448,
+   "records_linked": 20,
+   "objects_linked": 17,
+   "links": 65,
    "by_class": {
-    "possible": 157,
-    "context": 240,
-    "strong": 51
+    "context": 62,
+    "suggested": 3
    },
    "by_department": {
-    "10": 448
+    "10": 65
    },
    "formats": [
     [
@@ -272,57 +276,41 @@
    "top_sites": [
     [
      "Luxor (el-Uqsur)",
-     248
-    ],
-    [
-     "Aswan (Syene)",
-     52
+     21
     ],
     [
      "Saqqara",
-     27
+     3
     ],
     [
-     "Valley of the Kings",
-     17
+     "Aswan (Syene)",
+     1
     ],
     [
-     "Alexandria",
-     14
+     "Deir el-Bahri",
+     1
     ],
     [
      "Karnak",
-     6
+     1
     ],
     [
-     "Edfu (Apollonopolis Magna)",
-     4
-    ],
-    [
-     "Medinet Habu",
-     3
+     "near Edfu (Apollonopolis Magna)",
+     1
     ]
    ],
    "top_people": [
     [
-     "Maspero",
-     40
+     "Weigall",
+     934
     ],
     [
-     "James",
-     35
+     "Maspero",
+     38
     ],
     [
      "Quibell",
-     20
-    ],
-    [
-     "Love",
-     17
-    ],
-    [
-     "Wilkinson",
-     17
+     15
     ],
     [
      "Davis",
@@ -333,8 +321,16 @@
      9
     ],
     [
-     "Douglas",
-     9
+     "Ayrton",
+     7
+    ],
+    [
+     "James",
+     6
+    ],
+    [
+     "Burton",
+     4
     ]
    ]
   },
@@ -343,11 +339,16 @@
    "short": "Ernst Herzfeld Papers",
    "alias": "p16028coll11",
    "records": 3516,
-   "records_linked": 0,
-   "objects_linked": 0,
-   "links": 0,
-   "by_class": {},
-   "by_department": {},
+   "records_linked": 198,
+   "objects_linked": 141,
+   "links": 435,
+   "by_class": {
+    "suggested": 435
+   },
+   "by_department": {
+    "10": 232,
+    "13": 203
+   },
    "formats": [
     [
      "",
@@ -410,36 +411,28 @@
    ],
    "top_people": [
     [
-     "House",
-     290
-    ],
-    [
-     "Archaeology",
-     22
-    ],
-    [
-     "Court",
-     11
-    ],
-    [
-     "Abraham",
-     8
-    ],
-    [
-     "Excavations",
-     7
-    ],
-    [
-     "Group",
-     4
-    ],
-    [
-     "Adler",
-     3
-    ],
-    [
-     "Hunt",
+     "Kamal",
      2
+    ],
+    [
+     "James",
+     1
+    ],
+    [
+     "Family",
+     1
+    ],
+    [
+     "family",
+     1
+    ],
+    [
+     "Taylor",
+     1
+    ],
+    [
+     "Lewis",
+     1
     ]
    ]
   },
@@ -448,11 +441,16 @@
    "short": "D. Cady Eaton manuscripts",
    "alias": "p15324coll13",
    "records": 16,
-   "records_linked": 0,
-   "objects_linked": 0,
-   "links": 0,
-   "by_class": {},
-   "by_department": {},
+   "records_linked": 3,
+   "objects_linked": 5,
+   "links": 5,
+   "by_class": {
+    "suggested": 5
+   },
+   "by_department": {
+    "10": 4,
+    "13": 1
+   },
    "formats": [
     [
      "33 sheets",
@@ -498,243 +496,10 @@
  },
  "people": [
   {
-   "archive": "kharga",
-   "person": "Excavations",
-   "records": 453,
-   "objects": 1,
-   "by_department": {
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of the Metropolitan Museum of Art Egyptian Excavations, 1909-1910",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Winlock",
-   "records": 257,
-   "objects": 75,
-   "by_department": {
-    "10": 75
-   },
-   "as": [
-    [
-     "Gift of Herbert E. Winlock, 1926",
-     38
-    ],
-    [
-     "Gift of Herbert E. Winlock, 1909",
-     29
-    ],
-    [
-     "Gift of Herbert E. Winlock, 1924",
-     7
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Burton",
-   "records": 41,
-   "objects": 24,
-   "by_department": {
-    "10": 24
-   },
-   "as": [
-    [
-     "Davis/Burton excavations, 1912–13",
-     20
-    ],
-    [
-     "Davis/Burton excavations, 1912",
-     3
-    ],
-    [
-     "Davis/Burton excavations, 1913–14",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Jones",
-   "records": 17,
-   "objects": 9,
-   "by_department": {
-    "10": 6,
-    "13": 3
-   },
-   "as": [
-    [
-     "Davis/Jones excavations, 1908–9",
-     3
-    ],
-    [
-     "Davis/Jones excavations, 1909",
-     2
-    ],
-    [
-     "Davis/Jones excavations, 1909–10",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Wilkinson",
-   "records": 13,
-   "objects": 5,
-   "by_department": {
-    "10": 5
-   },
-   "as": [
-    [
-     "Gift of Irma B. Wilkinson, in memory of Charles K. Wilkinson, 1987",
-     2
-    ],
-    [
-     "Gift of Charles and Irma Wilkinson, 1980",
-     2
-    ],
-    [
-     "Gift of Irma B. Wilkinson, 1982",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "House",
-   "records": 11,
-   "objects": 1,
-   "by_department": {
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of The Stanley-Whitman House, 1986",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "White",
-   "records": 7,
-   "objects": 1,
-   "by_department": {
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Amelia E. White, 1941",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Graves",
-   "records": 7,
-   "objects": 1,
-   "by_department": {
-    "10": 1
-   },
-   "as": [
-    [
-     "The Sylmaris Collection, Gift of George Coe Graves, 1932",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Lythgoe",
-   "records": 4,
-   "objects": 63,
-   "by_department": {
-    "10": 62,
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Albert M. Lythgoe, 1917",
-     58
-    ],
-    [
-     "Gift of Albert M. Lythgoe, 1934",
-     2
-    ],
-    [
-     "Gift of Mrs. Albert M. Lythgoe, 1935",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Hill",
-   "records": 4,
-   "objects": 2,
-   "by_department": {
-    "10": 2
-   },
-   "as": [
-    [
-     "Gift of Gertrude Hill, 1960",
-     1
-    ],
-    [
-     "Gift of Anne Hill, 1956",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Maspero",
-   "records": 3,
-   "objects": 132,
-   "by_department": {
-    "10": 132
-   },
-   "as": [
-    [
-     "Egyptian Antiquities Service/Maspero excavations, 1881",
-     81
-    ],
-    [
-     "Egyptian Antiquities Service/Maspero excavations, 1885–86",
-     37
-    ],
-    [
-     "Egyptian Antiquities Service/Maspero excavations 1885–86",
-     7
-    ]
-   ]
-  },
-  {
-   "archive": "kharga",
-   "person": "Palmer",
-   "records": 3,
-   "objects": 1,
-   "by_department": {
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Walter L. Palmer, 1912",
-     1
-    ]
-   ]
-  },
-  {
    "archive": "carter",
    "person": "Carter",
-   "records": 424,
+   "records": 14,
+   "objects_linked": 43,
    "objects": 946,
    "by_department": {
     "10": 946
@@ -755,737 +520,41 @@
    ]
   },
   {
-   "archive": "carter",
-   "person": "Carnarvon",
-   "records": 100,
-   "objects": 372,
-   "by_department": {
-    "10": 372
-   },
-   "as": [
-    [
-     "Carnarvon/Carter excavations",
-     56
-    ],
-    [
-     "Carnarvon excavations",
-     47
-    ],
-    [
-     "Carnarvon excavations, 1911",
-     46
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "Hill",
-   "records": 16,
-   "objects": 2,
-   "by_department": {
-    "10": 2
-   },
-   "as": [
-    [
-     "Gift of Gertrude Hill, 1960",
-     1
-    ],
-    [
-     "Gift of Anne Hill, 1956",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "Lacau",
-   "records": 13,
+   "archive": "weigall",
+   "person": "Mariette",
+   "records": 1,
+   "objects_linked": 3,
    "objects": 3,
    "by_department": {
     "10": 3
    },
    "as": [
     [
-     "Lacau excavations 1898",
-     3
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "Taylor",
-   "records": 10,
-   "objects": 3,
-   "by_department": {
-    "10": 2,
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Robert Taylor, 1960",
-     1
-    ],
-    [
-     "Gift of Mrs. Myron C. Taylor, 1938",
-     1
-    ],
-    [
-     "Gift of Horace Taylor, 1952",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "James",
-   "records": 9,
-   "objects": 2,
-   "by_department": {
-    "10": 1,
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Mrs. Arthur Curtiss James, 1923",
-     1
-    ],
-    [
-     "Gift of Mrs. Bayard James, 1947",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "Smith",
-   "records": 5,
-   "objects": 6,
-   "by_department": {
-    "10": 3,
-    "13": 3
-   },
-   "as": [
-    [
-     "Lacau excavations 1898",
-     3
-    ],
-    [
-     "Gift of Mrs. Kate Roberts Smith, 1949",
-     1
-    ],
-    [
-     "Gift of Miss Norris Smith, 1964",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "Lythgoe",
-   "records": 5,
-   "objects": 63,
-   "by_department": {
-    "10": 62,
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Albert M. Lythgoe, 1917",
-     58
-    ],
-    [
-     "Gift of Albert M. Lythgoe, 1934",
-     2
-    ],
-    [
-     "Gift of Mrs. Albert M. Lythgoe, 1935",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "Bruce",
-   "records": 4,
-   "objects": 19,
-   "by_department": {
-    "10": 3,
-    "13": 16
-   },
-   "as": [
-    [
-     "Gift of Miss Matilda W. Bruce, 1907",
-     15
-    ],
-    [
-     "Gift of Matilda W. Bruce, 1907",
-     3
-    ],
-    [
-     "Gift of Miss Matilda W. Bruce, 1907 (07.156.7)\r\nGift of Mario Astarita, 1956 (56.128)",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "Petrie",
-   "records": 3,
-   "objects": 692,
-   "by_department": {
-    "10": 692
-   },
-   "as": [
-    [
-     "Petrie/Carter excavations, 1891–92",
-     665
-    ],
-    [
-     "Petrie excavations, 1896",
-     19
-    ],
-    [
-     "Petrie excavations, 1891–92",
-     6
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "Robinson",
-   "records": 3,
-   "objects": 10,
-   "by_department": {
-    "13": 10
-   },
-   "as": [
-    [
-     "Gift of Mrs. Edward Robinson, 1936",
-     5
-    ],
-    [
-     "Gift of Edward Robinson, 1911",
-     2
-    ],
-    [
-     "Gift of Edward Robinson, 1918",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "carter",
-   "person": "service",
-   "records": 2,
-   "objects": 5,
-   "by_department": {
-    "10": 5
-   },
-   "as": [
-    [
-     "Egyptian antiquities service excavations, 1891",
-     4
-    ],
-    [
-     "Egyptian antiquties service excavations, 1891",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Maspero",
-   "records": 40,
-   "objects": 132,
-   "by_department": {
-    "10": 132
-   },
-   "as": [
-    [
-     "Egyptian Antiquities Service/Maspero excavations, 1881",
-     81
-    ],
-    [
-     "Egyptian Antiquities Service/Maspero excavations, 1885–86",
-     37
-    ],
-    [
-     "Egyptian Antiquities Service/Maspero excavations 1885–86",
-     7
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "James",
-   "records": 35,
-   "objects": 2,
-   "by_department": {
-    "10": 1,
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Mrs. Arthur Curtiss James, 1923",
-     1
-    ],
-    [
-     "Gift of Mrs. Bayard James, 1947",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Quibell",
-   "records": 20,
-   "objects": 71,
-   "by_department": {
-    "10": 71
-   },
-   "as": [
-    [
-     "Egyptian Antiquities Service/Quibell excavations, 1910–11",
-     31
-    ],
-    [
-     "Egyptian Antiquities Service/Quibell excavations",
-     30
-    ],
-    [
-     "Egyptian Antiquities Service/Quibell excavations, 1907–08",
-     9
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Love",
-   "records": 17,
-   "objects": 27,
-   "by_department": {
-    "13": 27
-   },
-   "as": [
-    [
-     "Gift of the Honorable Iris Cornelia Love, 2011",
-     27
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Wilkinson",
-   "records": 17,
-   "objects": 5,
-   "by_department": {
-    "10": 5
-   },
-   "as": [
-    [
-     "Gift of Irma B. Wilkinson, in memory of Charles K. Wilkinson, 1987",
-     2
-    ],
-    [
-     "Gift of Charles and Irma Wilkinson, 1980",
-     2
-    ],
-    [
-     "Gift of Irma B. Wilkinson, 1982",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Davis",
-   "records": 11,
-   "objects": 1671,
-   "by_department": {
-    "10": 1596,
-    "13": 75
-   },
-   "as": [
-    [
-     "Theodore M. Davis Collection, Bequest of Theodore M. Davis, 1915",
-     935
-    ],
-    [
-     "Davis excavations, 1912",
-     403
-    ],
-    [
-     "Davis excavations",
-     87
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Mond",
-   "records": 9,
-   "objects": 1,
-   "by_department": {
-    "10": 1
-   },
-   "as": [
-    [
-     "Mond excavations (?), 1902–1925",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Douglas",
-   "records": 9,
-   "objects": 106,
-   "by_department": {
-    "10": 105,
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of James Douglas, 1890",
-     100
-    ],
-    [
      "Mariette excavations, 1853",
      3
-    ],
-    [
-     "Gift of James Douglas, 1908",
-     3
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Ayrton",
-   "records": 7,
-   "objects": 89,
-   "by_department": {
-    "10": 89
-   },
-   "as": [
-    [
-     "Davis/Ayrton excavations, 1907–08",
-     70
-    ],
-    [
-     "Davis/Ayrton excavations, 1907",
-     13
-    ],
-    [
-     "Davis/Ayrton excavations, 1908",
-     4
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Carter",
-   "records": 7,
-   "objects": 946,
-   "by_department": {
-    "10": 946
-   },
-   "as": [
-    [
-     "Petrie/Carter excavations, 1891–92",
-     665
-    ],
-    [
-     "Carnarvon/Carter excavations",
-     56
-    ],
-    [
-     "Carnarvon/Carter excavations, 1911",
-     32
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Field",
-   "records": 7,
-   "objects": 5,
-   "by_department": {
-    "10": 3,
-    "13": 2
-   },
-   "as": [
-    [
-     "Gift of Mrs. Harriet W. Field, 1962",
-     3
-    ],
-    [
-     "Gift of Mrs. Harriet W. McKim Field, 1962",
-     2
-    ]
-   ]
-  },
-  {
-   "archive": "weigall",
-   "person": "Petrie",
-   "records": 6,
-   "objects": 692,
-   "by_department": {
-    "10": 692
-   },
-   "as": [
-    [
-     "Petrie/Carter excavations, 1891–92",
-     665
-    ],
-    [
-     "Petrie excavations, 1896",
-     19
-    ],
-    [
-     "Petrie excavations, 1891–92",
-     6
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "House",
-   "records": 290,
-   "objects": 1,
-   "by_department": {
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of The Stanley-Whitman House, 1986",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Archaeology",
-   "records": 22,
-   "objects": 88,
-   "by_department": {
-    "10": 88
-   },
-   "as": [
-    [
-     "BSAE/Caton-Thompson excavations, 1924–26",
-     81
-    ],
-    [
-     "BSAE excavations, 1920",
-     5
-    ],
-    [
-     "BSAE excavations, 1920–21",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Court",
-   "records": 11,
-   "objects": 5,
-   "by_department": {
-    "13": 5
-   },
-   "as": [
-    [
-     "Gift of Robert H. Van Court, 1919",
-     5
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Abraham",
-   "records": 8,
-   "objects": 5,
-   "by_department": {
-    "10": 1,
-    "13": 4
-   },
-   "as": [
-    [
-     "Gift of Alexander and Helene Abraham, 2000",
-     2
-    ],
-    [
-     "Gift of Alexander Abraham, 1999",
-     1
-    ],
-    [
-     "Gift of Alexander Abraham, 1967",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Excavations",
-   "records": 7,
-   "objects": 1,
-   "by_department": {
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of the Metropolitan Museum of Art Egyptian Excavations, 1909-1910",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Group",
-   "records": 4,
-   "objects": 5,
-   "by_department": {
-    "13": 5
-   },
-   "as": [
-    [
-     "Gift of Robert Haber and The Artemis Group, 1995",
-     4
-    ],
-    [
-     "Gift of Robert Haber and the Artemis Group, 1995",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Adler",
-   "records": 3,
-   "objects": 1,
-   "by_department": {
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Mr. and Mrs. A. M. Adler, 1978",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Hunt",
-   "records": 2,
-   "objects": 5,
-   "by_department": {
-    "10": 2,
-    "13": 3
-   },
-   "as": [
-    [
-     "Barsanti excavations, 1903",
-     1
-    ],
-    [
-     "Gift of Mrs. Leigh Hunt, 1916",
-     1
-    ],
-    [
-     "Gift of Richard C. Hunt, 1948",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "James",
-   "records": 2,
-   "objects": 2,
-   "by_department": {
-    "10": 1,
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Mrs. Arthur Curtiss James, 1923",
-     1
-    ],
-    [
-     "Gift of Mrs. Bayard James, 1947",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "White",
-   "records": 2,
-   "objects": 1,
-   "by_department": {
-    "13": 1
-   },
-   "as": [
-    [
-     "Gift of Amelia E. White, 1941",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Cross",
-   "records": 2,
-   "objects": 2,
-   "by_department": {
-    "13": 2
-   },
-   "as": [
-    [
-     "Gift of the Misses Emily and Mary Cross, 1939",
-     1
-    ],
-    [
-     "Gift of John W. Cross, 1950",
-     1
-    ]
-   ]
-  },
-  {
-   "archive": "herzfeld",
-   "person": "Phoenix",
-   "records": 2,
-   "objects": 2,
-   "by_department": {
-    "13": 2
-   },
-   "as": [
-    [
-     "Bequest of Stephen Whitney Phoenix, 1881",
-     2
     ]
    ]
   }
  ],
  "tests": {
   "text_by_class": {
-   "strong": 0.663,
-   "context": 0.683
+   "context": 0.63,
+   "suggested": 0.769
   },
   "text_random": {
-   "mean": 0.543,
-   "p99_9": 0.718
+   "mean": 0.54,
+   "p99_9": 0.706
   },
   "image": {
-   "photographs": 39,
-   "links_compared": 25,
-   "random_mean": 0.568,
-   "random_sd": 0.054,
-   "threshold": 0.675,
-   "links_with_image_evidence": 6,
+   "photographs": 143,
+   "links_compared": 190,
+   "random_mean": 0.631,
+   "random_sd": 0.075,
+   "threshold": 0.781,
+   "links_with_image_evidence": 3,
    "mean_by_class": {
-    "context": 0.622
+    "context": 0.621,
+    "suggested": 0.683
    }
   }
  },
@@ -1493,5 +562,5 @@
   "text": "BAAI/bge-small-en-v1.5",
   "image": "clip-ViT-B-32"
  },
- "suggest_min": 0.86
+ "suggest_min": 0.756
 }
