@@ -59,7 +59,8 @@ def dublin_core(rec) -> dict[str, list[str]]:
 def years(*texts: str) -> list[int]:
     ys = set()
     for t in texts:
-        for m in re.finditer(r"\b(1[89]\d\d)(?:\s*[-–]\s*(\d{2,4}))?\b", t or ""):
+        t = re.sub(r"\b(1[89]\d\d)-\d\d-\d\d\b", r"\1", t or "")  # ISO dates: the year only
+        for m in re.finditer(r"\b(1[89]\d\d)(?:\s*[-–]\s*(\d{2,4}))?\b(?!-)", t):
             a = int(m.group(1))
             b = m.group(2)
             b = int(b) if b and len(b) == 4 else (a // 100 * 100 + int(b) if b else a)
@@ -71,13 +72,15 @@ def years(*texts: str) -> list[int]:
 def record(key: str, alias: str, ptr: str, v: dict[str, list[str]]) -> dict:
     j = lambda k, sep="; ": sep.join(dict.fromkeys(v.get(k, [])))
     title = j("title") or "(untitled)"
+    # the record's own description; publications that cite it (relation, source) are kept apart as references
     text = ". ".join(x for x in (title, j("alternative"), j("description"), j("subject"), j("coverage"), j("creator"),
-                                 j("contributor"), j("relation")) if x)
+                                 j("contributor")) if x)
+    refs = "; ".join(x for x in (j("relation"), j("source")) if x and not re.fullmatch(r"(Manuscripts; )?[\w .'-]+ Papers|Manuscripts", x))
     r = {"id": f"{alias}/{ptr}", "archive": key, "title": title, "description": j("description"),
          "subjects": v.get("subject", []), "places": v.get("coverage", []), "date": j("date"),
          "years": years(j("date"), title),
          "people": list(dict.fromkeys(v.get("creator", []) + v.get("contributor", []) + ([COLLECTIONS[key]["person"]] if COLLECTIONS.get(key, {}).get("person") else []))),
-         "format": j("format") or j("type"), "identifiers": v.get("identifier", []), "text": text[:4000],
+         "format": j("format") or j("type"), "identifiers": v.get("identifier", []), "text": text[:4000], "refs": refs[:1500],
          "url": f"{CDM}/digital/collection/{alias}/id/{ptr}"}
     if PICTURE.search(r["format"] + " " + j("alternative")):
         r["image"] = f"{CDM}/iiif/2/{alias}:{ptr}/full/400,/0/default.jpg"

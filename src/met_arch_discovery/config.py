@@ -16,7 +16,9 @@ CDM = "https://libmma.contentdm.oclc.org"
 # shared collection; "person" is whose papers they are, counted as named in every record.
 COLLECTIONS = {
     "kharga": {"alias": "p16028coll10", "name": "Excavations of the Late Roman and Early Byzantine Sites in the Kharga Oasis",
-               "short": "Kharga Oasis excavations", "years": "1907–1989"},
+               "short": "Kharga Oasis excavations", "years": "1907–1989",
+               # in the Kharga records "Deir" alone is the Kharga site the Met calls el-Deir (not Deir Mustafa Kashef)
+               "site_aliases": {"el-Deir": r"\bDeir\b(?! (?:Mustafa|el)\b)"}},
     "carter": {"alias": "p16028coll24", "name": "Howard Carter Papers", "short": "Howard Carter Papers", "person": "Carter"},
     "weigall": {"alias": "p16028coll22", "name": "Arthur Weigall Papers", "short": "Arthur Weigall Papers", "years": "1900–1926", "person": "Weigall"},
     "herzfeld": {"alias": "p16028coll11", "name": "Ernst Herzfeld Papers", "short": "Ernst Herzfeld Papers", "years": "1899–1944", "person": "Herzfeld"},

@@ -50,4 +50,18 @@ def test_evidence():
 def test_group_is_context():
     assert classify(["person", "season", "site"], group=600) == "context"
     assert classify(["person", "season", "site"], group=3) == "strong"
-    assert classify(["person"]) == "possible"
+    assert classify(["text"]) == "suggested"
+    assert classify(["cited", "site"]) == "context"
+
+
+def test_reading_rules():
+    assert years("1904-10-28") == [1904]
+    ix = Index(OBJS, None)
+    f = ix.features(record("weigall", "a", "4", {"title": ["Letter from Weigall in Hibis to his mother [1910]"]}))
+    assert f["sites"] == []  # where the letter was written is not its subject
+    f = ix.features(record("x", "a", "5", {"title": ["Photographs by W. J. Palmer-Davis and notes by T. M. Davis"]}))
+    assert f["persons"] == ["Davis"]
+    f = ix.features(record("x", "a", "6", {"title": ["Note on the house of Davis"]}))
+    assert f["persons"] == []  # a bare surname in running text is not enough
+    f = ix.features(record("x", "a", "7", {"title": ["Valley of the Kings, notes"], "relation": ["Reeves, The Tomb of Yuya and Tjuyu, 2013"]}))
+    assert "of yuya" in f["ref_loci"] and "of yuya" not in f["loci"]

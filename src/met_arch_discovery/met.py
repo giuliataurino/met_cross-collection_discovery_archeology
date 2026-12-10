@@ -25,15 +25,17 @@ def _read(base: str, path: str) -> bytes | None:
 
 ORGS = {"Museum", "Fund", "Anonymous", "Rogers", "Harkness", "Subscription", "Society", "Service", "Place", "Trust",
         "Foundation", "Club", "Institute", "University", "College", "Library", "Expedition", "Exploration", "Antiquities",
-        "Sardis", "Egypt", "America", "Friends", "Council", "Department", "Government", "Collection", "Gift", "Exchange"}
+        "Sardis", "Egypt", "America", "Friends", "Council", "Department", "Government", "Collection", "Gift", "Exchange",
+        "Excavations", "Excavation", "House", "Court", "Archaeology", "Love", "Graves", "White", "Hill", "Street", "Hall",
+        "Church", "Temple", "Field", "Stone", "Green", "Young", "King", "Rich", "Cook", "Wood", "Bell", "Bay", "Abraham"}
 
 
 def people_in(s: str) -> list[str]:
     """Excavators and donors named in an excavation or credit line: "Carnarvon/Carter excavations, 1911" ->
     Carnarvon, Carter; "Gift of Theodore M. Davis, 1909" -> Davis."""
     s = re.sub(r"\d{4}(?:[-–]\d{2,4})?", "", s or "")
-    m = re.match(r"\s*([A-Z][A-Za-z.' /-]+?)\s+excavations?\b", s)
-    names = [x.strip() for x in m.group(1).split("/")] if m else []
+    m = re.match(r"\s*([A-Z][A-Za-z.' /&-]+?)\s+excavations?\b", s)
+    names = [x.strip() for x in re.split(r"/|&|\band\b", m.group(1))] if m else []
     for m in re.finditer(r"(?:Gift|Bequest|Collection|Purchase)[^,;]*?\bof (?:the )?(?:Estate of )?([A-Z][A-Za-z.' -]+?)(?:,|;|$| Collection| Gift)", s):
         names.append(m.group(1).strip())
     for m in re.finditer(r"\b(?:The )?([A-Z][A-Za-z.' -]+?) Collection\b", s):  # "The Cesnola Collection", "Theodore M. Davis Collection"
@@ -48,7 +50,7 @@ def people_in(s: str) -> list[str]:
 
 def ex_years(s: str) -> list[int]:
     ys = set()
-    for m in re.finditer(r"\b(1[89]\d\d)(?:\s*[-–]\s*(\d{2,4}))?", s or ""):
+    for m in re.finditer(r"\b(1[89]\d\d)(?:\s*[-–]\s*(\d{2,4}))?\b(?!-)", s or ""):
         a, b = int(m.group(1)), m.group(2)
         b = int(b) if b and len(b) == 4 else (a // 100 * 100 + int(b) if b else a)
         if a <= b <= a + 15:

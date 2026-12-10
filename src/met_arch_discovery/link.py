@@ -7,6 +7,9 @@ Evidence, strongest first:
   site        the record names the object's site (the Met's Subregion, or the Wikidata name it was matched to)
   person      the record and the object share a person: an excavator in the object's Excavation field or a donor in
               its credit line (Carter, Davis, Carnarvon, Winlock, Cesnola ...) who is the record's author or is named in it
+              with a first name, initials or a title ("H. E. Winlock", "Mr. Davis"), so a bare surname is not enough
+  cited       a publication that cites the record names the object's tomb at the object's site (Reeves 2013 on the
+              tomb of Yuya and Tjuyu cites many of Weigall's letters): the record is relevant to the tomb, not to one object
   season      the record's dates overlap the years of the object's excavation
   ruler       the record names the ruler in the object's Reign field
   text        similarity of the two descriptions (a sentence-embedding model), used to rank candidates
@@ -15,11 +18,12 @@ Evidence, strongest first:
 A link's class follows from its evidence:
   exact       the accession number
   strong      the site and the locus, or the site with both the person and the season
-  context     the site with one of person, season or ruler; or a strong link shared by many objects (a whole
+  context     the site with one of person, season, ruler or cited; or a strong link shared by many objects (a whole
               excavation season at a site): the record is about the group, and the objects shown are the closest
               examples by description
-  possible    a person (and season) without a site: the person's objects closest to the record by description
-  suggested   no shared entity, but the two descriptions are very similar (kept few and marked as unchecked)
+  suggested   no shared entity, but the two descriptions are much closer than random pairs (for lectures, notes and
+              photographs, not letters; three at most per record, and unchecked)
+The place a letter was written from ("Letter from Weigall in Luxor to ...") is not evidence: it is where the writer was.
 """
 from __future__ import annotations
 
@@ -94,23 +98,38 @@ class Index:
                     self.names.setdefault(n, v)
         self.site_re = re.compile(r"\b(" + "|".join(sorted(map(re.escape, self.names), key=len, reverse=True)) + r")\b") if self.names else None
         persons = [p for p in self.person if len(p) > 3]
-        self.person_re = re.compile(r"\b(" + "|".join(sorted(map(re.escape, persons), key=len, reverse=True)) + r")\b") if persons else None
+        alt = "|".join(sorted(map(re.escape, persons), key=len, reverse=True))
+        self.person_re = re.compile(r"(?<![-\w])(" + alt + r")\b") if persons else None
+        # in running text a surname counts only after a first name, initials or a title: "H. E. Winlock", "Mr. Davis"
+        self.person_ctx = re.compile(r"(?:\b(?:Mr|Mrs|Dr|Prof|Lord|Lady|Sir|Rev|Capt|Major|Col)\.? |\b[A-Z]\. ?(?:[A-Z]\. ?)*|\b[A-Z][a-z]+ (?:[A-Z]\. )?)(" + alt + r")\b(?!-)") if persons else None
         rul = [r for r in self.ruler if len(r) > 3]
         self.ruler_re = re.compile(r"\b(" + "|".join(sorted(map(re.escape, rul), key=len, reverse=True)) + r")\b") if rul else None
 
-    def features(self, rec: dict) -> dict:
+    def features(self, rec: dict, aliases: dict | None = None) -> dict:
         t = rec["text"]
+        if re.match(r"(Letter|Telegram|Post ?card|Card|Envelope|Note)\b", rec.get("title", ""), re.I):
+            # "Letter from Weigall in Medinet Habu, Luxor to Hortense Schleiter": the writer's place is not the subject
+            t = re.sub(r"\bin ([A-Z][\w.'()?-]*(?:,? [A-Z][\w.'()?-]*)*)(?= to\b| \[|\.|$)", " ", t, count=2)
         nt = norm(t)
-        f = {"accessions": [], "sites": [], "persons": [], "rulers": [], "loci": sorted(locus_keys(t)), "years": rec.get("years", [])}
+        f = {"accessions": [], "sites": [], "persons": [], "rulers": [], "loci": sorted(locus_keys(t)), "years": rec.get("years", []),
+             "ref_loci": sorted(locus_keys(rec.get("refs", ""))), "ref_sites": []}
         for m in ACC.finditer(t):
             a = m.group(1).lower()
             if a in self.acc:
                 f["accessions"].append(a)
         if self.site_re:
             f["sites"] = list(dict.fromkeys(self.names[m.group(1)] for m in self.site_re.finditer(nt)))
+        if self.site_re and f["ref_loci"]:
+            f["ref_sites"] = list(dict.fromkeys(self.names[m.group(1)] for m in self.site_re.finditer(norm(rec.get("refs", "")))))
+        for site, pat in (aliases or {}).items():
+            if site in self.site and re.search(pat, t):
+                f["sites"].append(site)
         if self.person_re:
-            ppl = " ".join(rec.get("people", [])) + " " + t
-            f["persons"] = list(dict.fromkeys(m.group(1) for m in self.person_re.finditer(ppl)))
+            ppl = " ".join(rec.get("people", []))
+            named = set(m.group(1) for m in self.person_re.finditer(ppl))
+            for m in self.person_ctx.finditer(t):
+                named.add(m.group(1))
+            f["persons"] = sorted(named)
         if self.ruler_re:
             f["rulers"] = list(dict.fromkeys(m.group(1) for m in self.ruler_re.finditer(nt)))
         return f
@@ -129,6 +148,7 @@ class Index:
             for k in f["loci"]:
                 for i in self.locus.get((s, k), []):
                     ev[i] |= {"site", "locus"}
+
             if len(idx) > max_site:
                 continue
             for i in idx:
@@ -142,17 +162,15 @@ class Index:
                     e.add("ruler")
                 if e:
                     ev[i] |= e | {"site"}
-        if not f["sites"]:  # a person without a site: the person's excavations or gifts (of those years, if dated)
-            for p in persons:
-                for i in self.person[p]:
-                    if yrs and yrs & set(self.objs[i]["ex_years"]):
-                        ev[i] |= {"person", "season"}
-                    elif len(self.person[p]) <= 6000:
-                        ev[i].add("person")
+        for s in dict.fromkeys(f["sites"] + f.get("ref_sites", [])):  # a citing publication names the tomb
+            for k in f.get("ref_loci", []):
+                for i in self.locus.get((s, k), []):
+                    if "locus" not in ev[i]:
+                        ev[i] |= {"site", "cited"} | ({"season"} if yrs & set(self.objs[i]["ex_years"]) else set())
         return {i: sorted(e) for i, e in ev.items()}
 
 
-WEIGHT = {"accession": 10, "locus": 4, "site": 2, "person": 1.5, "season": 1.5, "ruler": 1}
+WEIGHT = {"accession": 10, "locus": 4, "site": 2, "person": 1.5, "season": 1.5, "ruler": 1, "cited": 1.5, "text": 0, "image": 1}
 
 
 GROUP = 12  # more objects than this with the same evidence: the record is about the group, not one object
@@ -166,9 +184,9 @@ def classify(ev: list[str], group: int = 1) -> str:
         return "strong"
     if {"site", "person", "season"} <= e and group <= GROUP:
         return "strong"
-    if "site" in e and e & {"person", "season", "ruler", "locus"}:
+    if "site" in e and e & {"person", "season", "ruler", "locus", "cited"}:
         return "context"
-    return "possible"
+    return "suggested"
 
 
 def reason(rec: dict, o: dict, ev: list[str], f: dict) -> str:
@@ -188,6 +206,9 @@ def reason(rec: dict, o: dict, ev: list[str], f: dict) -> str:
     if "season" in ev:
         ys = sorted(set(f["years"]) & set(o["ex_years"]))
         parts.append(f"the record dates from {ys[0] if len(ys) == 1 else f'{ys[0]}–{ys[-1]}'}, the season of the object's excavation ({o['excavation']})")
+    if "cited" in ev:
+        k = sorted(set(f.get("ref_loci", [])) & locus_keys(o["locus"] + " " + o["title"] + " " + o["name"]))
+        parts.append(f"a publication that cites the record concerns the {('tomb ' + k[0]) if k else 'tomb'} the object comes from")
     if "ruler" in ev:
         parts.append(f"both name {', '.join(r.title() for r in f['rulers'] if r in {norm(x) for x in rulers_in(o['reign'])})}")
     if "text" in ev:
@@ -196,18 +217,22 @@ def reason(rec: dict, o: dict, ev: list[str], f: dict) -> str:
     return s[:1].upper() + s[1:] + "." if s else ""
 
 
-def collection_relations(recs: list[dict], feats: list[dict], ix: Index) -> list[dict]:
-    """People named in an archive who are also excavators or donors of Met objects, with how many records and objects."""
+def collection_relations(links: list[dict], recs: list[dict], feats: list[dict], ix: Index) -> list[dict]:
+    """People through whom records and objects are linked (an excavator or donor named in both), per archive: how
+    many records and objects they connect, and in which excavations or gifts. Only people that made a link are
+    listed, so a namesake (A. M. Jones at Kharga, Harold Jones in the Valley of the Kings) does not appear."""
+    recs_by, objs_by = defaultdict(set), defaultdict(set)
+    for l in links:
+        if "person" not in l["evidence"]:
+            continue
+        o = ix.objs[l["_o"]]
+        for p in set(feats[l["_r"]]["persons"]) & set(o["people"]):
+            recs_by[(l["archive"], p)].add(l["_r"])
+            objs_by[(l["archive"], p)].add(l["_o"])
     out = []
-    by = defaultdict(Counter)
-    for r, f in zip(recs, feats):
-        for p in f["persons"]:
-            by[r["archive"]][p] += 1
-    for arch, c in by.items():
-        for p, n in c.most_common(12):
-            objs = [ix.objs[i] for i in ix.person[p]]
-            d = Counter(o["dept"] for o in objs)
-            ex = Counter(o["excavation"] or o["credit"] for o in objs).most_common(3)
-            out.append({"archive": arch, "person": p, "records": n, "objects": len(objs), "by_department": dict(d),
-                        "as": ex})
+    for (arch, p), rs in sorted(recs_by.items(), key=lambda x: -len(x[1])):
+        objs = [ix.objs[i] for i in ix.person[p]]
+        out.append({"archive": arch, "person": p, "records": len(rs), "objects_linked": len(objs_by[(arch, p)]),
+                    "objects": len(objs), "by_department": dict(Counter(o["dept"] for o in objs)),
+                    "as": Counter(o["excavation"] or o["credit"] for o in objs).most_common(3)})
     return out

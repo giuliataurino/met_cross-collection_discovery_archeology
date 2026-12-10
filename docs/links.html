@@ -139,7 +139,7 @@ nav.secnav a.l:hover{color:var(--ink)!important}nav.secnav a.totop{margin-left:a
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US'),pc=v=>(100*v).toFixed(0)+'%';
-const CL=['exact','strong','context','possible','suggested'],CLN={exact:'exact',strong:'strong',context:'context',possible:'possible',suggested:'suggested'};
+const CL=['exact','strong','context','suggested'],CLN={exact:'exact',strong:'strong',context:'context',suggested:'suggested'};
 const DEPT={10:'Egyptian Art',13:'Greek and Roman Art'};
 let L=null;
 const qs=new URLSearchParams(location.search);

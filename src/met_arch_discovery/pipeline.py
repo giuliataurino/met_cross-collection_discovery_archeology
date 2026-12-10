@@ -9,6 +9,7 @@ archives and the departments, and the tests).
 from __future__ import annotations
 
 import argparse
+import re
 import gzip
 import json
 import time
@@ -21,7 +22,9 @@ from .config import ARCHIVES, COLLECTIONS, DEPARTMENTS, LINKS
 from .link import GROUP, WEIGHT, Index, classify, collection_relations, reason
 
 KEEP = 8                 # links kept per record
-SUGGEST_MIN = 0.86       # text similarity for a link with no shared entity (checked against the tests below)
+SUGGEST_KEEP = 3         # suggestions kept per record
+SUGGEST_MARGIN = 0.05    # a suggestion must beat the 99.9th percentile of random pairs by this much
+LETTER = r"(Letter|Telegram|Post ?card|Card|Envelope|Note)\b"
 
 
 def load_or_harvest(keys, harvest: bool, limit: int) -> list[dict]:
@@ -53,7 +56,7 @@ def main() -> None:
     print(f"  {len(ix.names)} site names, {len(ix.person)} people, {len(ix.ruler)} rulers, {len(ix.locus)} tomb and locus keys", flush=True)
     print("Archives:", flush=True)
     recs = load_or_harvest(keys, not a.no_harvest, a.limit)
-    feats = [ix.features(r) for r in recs]
+    feats = [ix.features(r, COLLECTIONS[r["archive"]].get("site_aliases")) for r in recs]
     for k in keys:
         fs = [f for r, f in zip(recs, feats) if r["archive"] == k]
         print(f"  {k}: {len(fs)} records; with a site {sum(bool(f['sites']) for f in fs)}, a person {sum(bool(f['persons']) for f in fs)}, "
@@ -67,7 +70,9 @@ def main() -> None:
     links, best_free = [], []
     rng = np.random.default_rng(10)
     rand = np.einsum("nd,nd->n", RV[rng.integers(0, len(recs), 20000)], OV[rng.integers(0, len(objs), 20000)])
-    print(f"  random record-object pairs: text similarity mean {rand.mean():.3f}, 99.9th percentile {np.percentile(rand, 99.9):.3f}", flush=True)
+    suggest_min = float(np.percentile(rand, 99.9)) + SUGGEST_MARGIN
+    print(f"  random record-object pairs: text similarity mean {rand.mean():.3f}, 99.9th percentile {np.percentile(rand, 99.9):.3f}; "
+          f"suggestions need {suggest_min:.3f}", flush=True)
     for ri, (r, f, c) in enumerate(zip(recs, feats, cands)):
         if c:
             idx = np.fromiter(c, int)
@@ -77,25 +82,26 @@ def main() -> None:
             for score, i, s in sorted(sc, reverse=True)[:KEEP]:
                 ev = c[i]
                 group = same_ev[tuple(ev)]
-                if "person" in ev and "site" not in ev and "season" not in ev and s < SUGGEST_MIN - 0.06:
-                    continue  # a person alone, and descriptions not close: too weak to show
                 l = {"record": r["id"], "archive": r["archive"], "object": objs[i]["id"], "dept": objs[i]["dept"],
                      "evidence": ev, "class": classify(ev, group), "score": round(score, 3), "text": round(s, 3), "_r": ri, "_o": i}
                 if group > GROUP and "accession" not in ev:
                     o = objs[i]
                     l["group"] = {"objects": group, "site": o["site"], "excavation": o["excavation"] or o["credit"]}
                 links.append(l)
-        else:  # no shared entity: the most similar object, kept only when very similar
+        elif not re.match(LETTER, r["title"], re.I) and len(re.findall(r"[A-Za-z]{3,}", r["title"])) >= 2:
+            # no shared entity: the most similar objects, kept only when far above random pairs (lectures, notes,
+            # photographs; a letter's title names people, not things)
             sims = OV @ RV[ri]
-            i = int(np.argmax(sims))
-            best_free.append(float(sims[i]))
-            if sims[i] >= SUGGEST_MIN:
-                links.append({"record": r["id"], "archive": r["archive"], "object": objs[i]["id"], "dept": objs[i]["dept"],
-                              "evidence": ["text"], "class": "suggested", "score": round(3 * float(sims[i]), 3),
-                              "text": round(float(sims[i]), 3), "_r": ri, "_o": i})
+            top = np.argsort(-sims)[:SUGGEST_KEEP]
+            best_free.append(float(sims[top[0]]))
+            for i in top:
+                if sims[i] >= suggest_min:
+                    links.append({"record": r["id"], "archive": r["archive"], "object": objs[i]["id"], "dept": objs[i]["dept"],
+                                  "evidence": ["text"], "class": "suggested", "score": round(3 * float(sims[i]), 3),
+                                  "text": round(float(sims[i]), 3), "_r": ri, "_o": int(i)})
     if best_free:
-        print(f"  records with no shared entity: {len(best_free)}; best text similarity median {np.median(best_free):.3f}, "
-              f"{sum(s >= SUGGEST_MIN for s in best_free)} at or above {SUGGEST_MIN}", flush=True)
+        print(f"  records with no shared entity (letters left out): {len(best_free)}; best text similarity median "
+              f"{np.median(best_free):.3f}, {sum(s >= suggest_min for s in best_free)} at or above {suggest_min:.3f}", flush=True)
 
     # ---- images: archive photographs against their linked objects (CLIP), with random pairs as the baseline
     img_stats = None
@@ -126,7 +132,7 @@ def main() -> None:
             img_stats = {"photographs": len(chosen), "links_compared": sum("image" in l for l in pairs), "random_mean": round(mu, 3),
                          "random_sd": round(sd, 3), "threshold": round(mu + 2 * sd, 3), "links_with_image_evidence": n_img,
                          "mean_by_class": {c: round(float(np.mean([l["image"] for l in pairs if "image" in l and l["class"] == c])), 3)
-                                           for c in ("exact", "strong", "context") if any("image" in l and l["class"] == c for l in pairs)}}
+                                           for c in ("exact", "strong", "context", "suggested") if any("image" in l and l["class"] == c for l in pairs)}}
             print("  images:", img_stats, flush=True)
 
     # ---- tests: hide the accession number of exact links; is the object still found, and where is it ranked?
@@ -134,7 +140,7 @@ def main() -> None:
     exact = [l for l in links if l["class"] == "exact"]
     ranks = []
     for l in exact:
-        f = dict(feats[l["_r"]], accessions=[])
+        f = dict(feats[l["_r"]], accessions=[])  # noqa: the same features without the number
         c = ix.candidates(f)
         if l["_o"] not in c:
             ranks.append(None)
@@ -162,6 +168,7 @@ def main() -> None:
             g = l["group"]
             l["reason"] += (f" The same evidence holds for {g['objects']:,} objects{' at ' + g['site'] if g['site'] else ''}: "
                             "the record is about the group, and this object is one of the closest to it by description.")
+    people = collection_relations(links, recs, feats, ix)
     ARCHIVES.mkdir(parents=True, exist_ok=True)
     LINKS.mkdir(parents=True, exist_ok=True)
     linked_objs = {l["_o"] for l in links}
@@ -187,8 +194,8 @@ def main() -> None:
     (LINKS / "summary.json").write_text(json.dumps({
         "generated": time.strftime("%Y-%m-%d"), "minutes": round((time.time() - t0) / 60, 1),
         "departments": {str(d): {"name": v["name"], "repo": v["repo"], "objects": sum(o["dept"] == d for o in objs)} for d, v in DEPARTMENTS.items()},
-        "vocabulary": bool(ents), "archives": per, "people": collection_relations(recs, feats, ix), "tests": tests,
-        "models": {"text": embed.TEXT_MODEL, "image": embed.IMAGE_MODEL}, "suggest_min": SUGGEST_MIN}, indent=1, ensure_ascii=False) + "\n")
+        "vocabulary": bool(ents), "archives": per, "people": people, "tests": tests,
+        "models": {"text": embed.TEXT_MODEL, "image": embed.IMAGE_MODEL}, "suggest_min": round(suggest_min, 3)}, indent=1, ensure_ascii=False) + "\n")
     print(f"written: {len(links)} links, {len(recs)} records, {(time.time() - t0) / 60:.1f} min", flush=True)
 
 
