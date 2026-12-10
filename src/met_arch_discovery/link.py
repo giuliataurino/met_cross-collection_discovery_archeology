@@ -198,7 +198,7 @@ def reason(rec: dict, o: dict, ev: list[str], f: dict) -> str:
     if "locus" in ev:
         k = sorted(set(f["loci"]) & locus_keys(o["locus"] + " " + o["title"] + " " + o["name"]))
         parts.append(f"both name {k[0] if k else o['locus']} at {o['site']}")
-    elif "site" in ev:
+    elif "site" in ev and o["site"] in f["sites"]:
         parts.append(f"both concern {o['site']}")
     if "person" in ev:
         who = [p for p in f["persons"] if p in o["people"]]
@@ -209,7 +209,8 @@ def reason(rec: dict, o: dict, ev: list[str], f: dict) -> str:
         parts.append(f"the record dates from {ys[0] if len(ys) == 1 else f'{ys[0]}–{ys[-1]}'}, the season of the object's excavation ({o['excavation']})")
     if "cited" in ev:
         k = sorted(set(f.get("ref_loci", [])) & locus_keys(o["locus"] + " " + o["title"] + " " + o["name"]))
-        parts.append(f"a publication that cites the record concerns the {('tomb ' + k[0]) if k else 'tomb'} the object comes from")
+        tomb = ("the Tomb " + k[0][:3] + k[0][3:].title()) if k and k[0].startswith("of ") else "the tomb"
+        parts.append(f"a publication that cites the record concerns {tomb} ({o['site']}), where the object was found")
     if "ruler" in ev:
         parts.append(f"both name {', '.join(r.title() for r in f['rulers'] if r in {norm(x) for x in rulers_in(o['reign'])})}")
     if "text" in ev:
