@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-10",
- "minutes": 25.6,
+ "minutes": 16.8,
  "departments": {
   "10": {
    "name": "Egyptian Art",
@@ -20,17 +20,18 @@
    "short": "Kharga Oasis excavations",
    "alias": "p16028coll10",
    "records": 2496,
-   "records_linked": 93,
-   "objects_linked": 103,
+   "records_linked": 35,
+   "objects_linked": 48,
    "links": 385,
    "by_class": {
     "context": 276,
     "suggested": 109
    },
    "by_department": {
-    "10": 376,
-    "13": 9
+    "10": 276
    },
+   "groups": 10,
+   "records_with_similar": 58,
    "formats": [
     [
      "",
@@ -127,16 +128,18 @@
    "short": "Howard Carter Papers",
    "alias": "p16028coll24",
    "records": 424,
-   "records_linked": 19,
-   "objects_linked": 51,
+   "records_linked": 14,
+   "objects_linked": 43,
    "links": 115,
    "by_class": {
     "context": 106,
     "suggested": 9
    },
    "by_department": {
-    "10": 115
+    "10": 106
    },
+   "groups": 11,
+   "records_with_similar": 5,
    "formats": [
     [
      "1 leaf",
@@ -237,16 +240,18 @@
    "short": "Arthur Weigall Papers",
    "alias": "p16028coll22",
    "records": 934,
-   "records_linked": 20,
-   "objects_linked": 17,
+   "records_linked": 19,
+   "objects_linked": 14,
    "links": 65,
    "by_class": {
     "context": 62,
     "suggested": 3
    },
    "by_department": {
-    "10": 65
+    "10": 62
    },
+   "groups": 5,
+   "records_with_similar": 1,
    "formats": [
     [
      "1 leaf",
@@ -339,16 +344,15 @@
    "short": "Ernst Herzfeld Papers",
    "alias": "p16028coll11",
    "records": 3516,
-   "records_linked": 198,
-   "objects_linked": 141,
+   "records_linked": 0,
+   "objects_linked": 0,
    "links": 435,
    "by_class": {
     "suggested": 435
    },
-   "by_department": {
-    "10": 232,
-    "13": 203
-   },
+   "by_department": {},
+   "groups": 0,
+   "records_with_similar": 198,
    "formats": [
     [
      "",
@@ -441,16 +445,15 @@
    "short": "D. Cady Eaton manuscripts",
    "alias": "p15324coll13",
    "records": 16,
-   "records_linked": 3,
-   "objects_linked": 5,
+   "records_linked": 0,
+   "objects_linked": 0,
    "links": 5,
    "by_class": {
     "suggested": 5
    },
-   "by_department": {
-    "10": 4,
-    "13": 1
-   },
+   "by_department": {},
+   "groups": 0,
+   "records_with_similar": 3,
    "formats": [
     [
      "33 sheets",
@@ -553,7 +556,7 @@
    "threshold": 0.781,
    "links_with_image_evidence": 3,
    "mean_by_class": {
-    "context": 0.621,
+    "context": 0.622,
     "suggested": 0.683
    }
   }
