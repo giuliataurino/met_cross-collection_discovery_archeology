@@ -181,13 +181,18 @@ def main() -> None:
         l.pop("_r"), l.pop("_o")
     (LINKS / "links.json.gz").write_bytes(gzip.compress(json.dumps({"links": links, "objects": objects_out, "records": rec_out}, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0))
     per = {}
+    objs_site = {o["id"]: o["site"] for o in objs}
+    objs_ex = {o["id"]: o["excavation"] or o["credit"] for o in objs}
     for k in keys:
         L = [l for l in links if l["archive"] == k]
         R = [r for r in recs if r["archive"] == k]
+        Lc = [l for l in L if l["class"] != "suggested"]  # links through shared evidence; "suggested" are comparisons
         per[k] = {"name": COLLECTIONS[k]["name"], "short": COLLECTIONS[k]["short"], "alias": COLLECTIONS[k]["alias"], "records": len(R),
-                  "records_linked": len({l["record"] for l in L}), "objects_linked": len({l["object"] for l in L}),
+                  "records_linked": len({l["record"] for l in Lc}), "objects_linked": len({l["object"] for l in Lc}),
                   "links": len(L), "by_class": dict(Counter(l["class"] for l in L)),
-                  "by_department": dict(Counter(str(l["dept"]) for l in L)),
+                  "by_department": dict(Counter(str(l["dept"]) for l in Lc)),
+                  "groups": len({(objs_site[l["object"]], objs_ex[l["object"]]) for l in Lc}),
+                  "records_with_similar": len({l["record"] for l in L if l["class"] == "suggested"}),
                   "formats": Counter(r["format"].split(";")[0] for r in R).most_common(6),
                   "top_sites": Counter(s for r, f in zip(recs, feats) if r["archive"] == k for s in f["sites"]).most_common(8),
                   "top_people": Counter(p for r, f in zip(recs, feats) if r["archive"] == k for p in f["persons"]).most_common(8)}

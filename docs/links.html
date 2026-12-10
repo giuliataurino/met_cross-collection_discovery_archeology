@@ -139,7 +139,7 @@ nav.secnav a.l:hover{color:var(--ink)!important}nav.secnav a.totop{margin-left:a
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US'),pc=v=>(100*v).toFixed(0)+'%';
-const CL=['exact','strong','context','suggested'],CLN={exact:'exact',strong:'strong',context:'context',suggested:'suggested'};
+const CL=['exact','strong','context','suggested'],CLN={exact:'exact',strong:'strong',context:'context',suggested:'similar only'};
 const DEPT={10:'Egyptian Art',13:'Greek and Roman Art'};
 let L=null;
 const qs=new URLSearchParams(location.search);
@@ -147,7 +147,7 @@ fetch('data/links/links.json.gz',{cache:'no-cache'}).then(async r=>{if(!r.ok)thr
  return JSON.parse(b[0]===0x1f?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b))}).then(J=>{L=J;
  const archs=[...new Set(J.links.map(l=>l.archive))];
  $('arch').innerHTML+=archs.map(a=>`<option value="${a}">${a[0].toUpperCase()+a.slice(1)}</option>`).join('');
- $('cls').innerHTML+=CL.filter(c=>J.links.some(l=>l.class===c)).map(c=>`<option value="${c}">${c}</option>`).join('');
+ $('cls').innerHTML+=CL.filter(c=>J.links.some(l=>l.class===c)).map(c=>`<option value="${c}">${CLN[c]}</option>`).join('');
  if(qs.get('archive'))$('arch').value=qs.get('archive');if(qs.get('class'))$('cls').value=qs.get('class');
  ['arch','cls','dep'].forEach(i=>$(i).onchange=show);$('q').oninput=show;show()}).catch(()=>{$('list').innerHTML='<p class="note">The links appear here after the first run of the Discover links Action.</p>'});
 function show(){const a=$('arch').value,c=$('cls').value,d=$('dep').value,q=$('q').value.toLowerCase();
@@ -158,7 +158,7 @@ function show(){const a=$('arch').value,c=$('cls').value,d=$('dep').value,q=$('q
   return `<div class="lk"><div class="pair">
    <div>${r.image?`<img loading="lazy" src="${esc(r.image)}" alt="">`:''}<a href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.title)}</b></a><span class="sub">${esc(r.archive)} · ${esc(r.format||'')} ${r.date?'· '+esc(r.date):''}</span></div>
    <div>${o.image?`<img loading="lazy" src="${esc(o.image)}" alt="">`:''}<a href="${esc(o.url)}" target="_blank" rel="noopener"><b>${esc(o.title)}</b></a><span class="sub">${esc(o.accession)} · ${DEPT[o.dept]}${o.site?' · '+esc(o.site):''}${o.excavation?' · '+esc(o.excavation):''}</span></div></div>
-   <div class="why"><span class="st ${l.class}">${l.class}</span> ${l.evidence.map(e=>`<span class="ev">${e}</span>`).join('')} ${esc(l.reason)}</div></div>`}).join('')+(E.length>200?'<p class="note">Showing the first 200; filter to see others.</p>':'')}
+   <div class="why"><span class="st ${l.class}">${CLN[l.class]}</span> ${l.evidence.map(e=>`<span class="ev">${e}</span>`).join('')} ${esc(l.reason)}</div></div>`}).join('')+(E.length>200?'<p class="note">Showing the first 200; filter to see others.</p>':'')}
 </script>
 </body>
 </html>

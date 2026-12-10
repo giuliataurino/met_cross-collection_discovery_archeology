@@ -21,8 +21,9 @@ A link's class follows from its evidence:
   context     the site with one of person, season, ruler or cited; or a strong link shared by many objects (a whole
               excavation season at a site): the record is about the group, and the objects shown are the closest
               examples by description
-  suggested   no shared entity, but the two descriptions are much closer than random pairs (for lectures, notes and
-              photographs, not letters; three at most per record, and unchecked)
+  suggested   ("similar only" on the site) no shared evidence, but the two descriptions are much closer than random
+              pairs: a comparison, not a connection (for lectures, notes and photographs, not letters; three at most
+              per record; counted apart from the links)
 The place a letter was written from ("Letter from Weigall in Luxor to ...") is not evidence: it is where the writer was.
 """
 from __future__ import annotations
