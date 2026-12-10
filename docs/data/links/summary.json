@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-10",
- "minutes": 16.8,
+ "minutes": 20.8,
  "departments": {
   "10": {
    "name": "Egyptian Art",
@@ -21,7 +21,7 @@
    "alias": "p16028coll10",
    "records": 2496,
    "records_linked": 35,
-   "objects_linked": 48,
+   "objects_linked": 47,
    "links": 385,
    "by_class": {
     "context": 276,
@@ -34,28 +34,28 @@
    "records_with_similar": 58,
    "formats": [
     [
-     "",
+     "undescribed",
      2043
     ],
     [
      "Photographs",
-     411
+     415
     ],
     [
-     "3 sheets",
-     4
+     "Sketches",
+     12
     ],
     [
-     "10 sheets",
+     "Letters (correspondence)",
+     11
+    ],
+    [
+     "Thumbnail sketches",
      3
     ],
     [
-     "5 sheets",
+     "Notes",
      3
-    ],
-    [
-     "1 sheet",
-     2
     ]
    ],
    "top_sites": [
@@ -142,28 +142,28 @@
    "records_with_similar": 5,
    "formats": [
     [
-     "1 leaf",
-     280
+     "Letters (correspondence)",
+     208
     ],
     [
-     "2 leaves",
-     57
+     "Telegrams",
+     82
     ],
     [
-     "3 leaves",
-     25
+     "Notes (documents)",
+     46
     ],
     [
-     "4 leaves",
-     8
+     "Lists (document genres)",
+     14
     ],
     [
-     "5 leaves",
-     6
+     "Typescripts",
+     12
     ],
     [
-     "8 leaves",
-     6
+     "drawings",
+     12
     ]
    ],
    "top_sites": [
@@ -254,28 +254,28 @@
    "records_with_similar": 1,
    "formats": [
     [
+     "Letters (correspondence)",
+     856
+    ],
+    [
+     "Visiting cards",
+     16
+    ],
+    [
+     "Telegrams",
+     12
+    ],
+    [
+     "Invitations",
+     10
+    ],
+    [
+     "Clippings (information artifacts)",
+     7
+    ],
+    [
      "1 leaf",
-     583
-    ],
-    [
-     "1 leaf + envelope",
-     81
-    ],
-    [
-     "2 leaves + envelope",
-     78
-    ],
-    [
-     "2 leaves",
-     49
-    ],
-    [
-     "3 leaves + envelope",
-     40
-    ],
-    [
-     "4 leaves + envelope",
-     26
+     4
     ]
    ],
    "top_sites": [
@@ -355,35 +355,31 @@
    "records_with_similar": 198,
    "formats": [
     [
-     "",
-     1575
-    ],
-    [
-     "H. 5 1/8 in. (13 cm), W. 7 1/16 in. (18 cm)",
-     36
-    ],
-    [
-     "H. 4 5/8 in. (11.8 cm), W. 3 7/16 in. (8.7 cm)",
-     32
+     "undescribed",
+     1576
     ],
     [
      "Drawings (visual works)",
-     25
+     566
     ],
     [
-     "H. 3 9/16 in. (9 cm), W. 4 3/4 in. (12 cm)",
-     18
+     "Photograph",
+     419
     ],
     [
-     "H. 3 15/16 in. (10 cm), W. 4 15/16 in. (12.5 cm)",
-     17
+     "Photographs",
+     397
+    ],
+    [
+     "Watercolors (paintings)",
+     148
+    ],
+    [
+     "Drawing",
+     116
     ]
    ],
    "top_sites": [
-    [
-     "Nuri",
-     21
-    ],
     [
      "West Bank",
      5
@@ -411,6 +407,10 @@
     [
      "Amarna (Akhetaten)",
      2
+    ],
+    [
+     "Edfu (Apollonopolis Magna)",
+     2
     ]
    ],
    "top_people": [
@@ -420,14 +420,6 @@
     ],
     [
      "James",
-     1
-    ],
-    [
-     "Family",
-     1
-    ],
-    [
-     "family",
      1
     ],
     [
@@ -456,28 +448,8 @@
    "records_with_similar": 3,
    "formats": [
     [
-     "33 sheets",
-     2
-    ],
-    [
-     "36 sheets",
-     2
-    ],
-    [
-     "15 sheets",
-     1
-    ],
-    [
-     "19 sheets",
-     1
-    ],
-    [
-     "28 sheets",
-     1
-    ],
-    [
-     "34 sheets",
-     1
+     "Typescripts",
+     16
     ]
    ],
    "top_sites": [
@@ -556,7 +528,7 @@
    "threshold": 0.781,
    "links_with_image_evidence": 3,
    "mean_by_class": {
-    "context": 0.622,
+    "context": 0.621,
     "suggested": 0.683
    }
   }
