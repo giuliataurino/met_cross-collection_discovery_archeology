@@ -1,5 +1,5 @@
 """Probe the five archive collections on the Met's CONTENTdm (libmma.contentdm.oclc.org) and print what OAI-PMH and
-IIIF return for each: set name and size, the Dublin Core fields of a few records, and one IIIF manifest's metadata.
+IIIF return: how many records each set holds, a few records in full, and one IIIF manifest's metadata.
 CONTENTdm's search API sits behind a Cloudflare check; OAI-PMH and IIIF are open (as for the Brummer records).
 
     python -m met_arch_discovery.probe
@@ -9,72 +9,89 @@ from __future__ import annotations
 import json
 import re
 import xml.etree.ElementTree as ET
+from collections import Counter
 
 import requests
 
 CDM = "https://libmma.contentdm.oclc.org"
 NS = {"o": "http://www.openarchives.org/OAI/2.0/", "dc": "http://purl.org/dc/elements/1.1/"}
 SETS = {"p16028coll10": "Kharga Oasis excavations", "p16028coll11": "Ernst Herzfeld Papers",
-        "p16028coll22": "Arthur Weigall Papers", "p16028coll24": "(collection 24)", "p15324coll13": "(collection 13: D. Cady Eaton)"}
+        "p16028coll22": "Arthur Weigall Papers", "p16028coll24": "Howard Carter Papers", "p15324coll13": "Manuscripts (D. Cady Eaton)"}
 S = requests.Session()
 S.headers["User-Agent"] = "met_cross-collection_discovery_archeology (https://github.com/giuliataurino/met_cross-collection_discovery_archeology)"
 
 
-def oai(**params):
-    r = S.get(CDM + "/oai/oai.php", params=params, timeout=90)
-    print(f"  HTTP {r.status_code} {r.url}")
+def page(params):
+    r = S.get(CDM + "/oai/oai.php", params=params, timeout=120)
     return ET.fromstring(r.content)
 
 
-root = oai(verb="ListSets")
-for st in root.iterfind(".//o:set", NS):
-    print("  set", st.findtext("o:setSpec", "", NS), "=", st.findtext("o:setName", "", NS))
+def dc(rec) -> dict:
+    md = rec.find(".//o:metadata", NS)
+    vals = {}
+    for e in (md if md is not None else []):
+        if e.text and e.text.strip():
+            vals.setdefault(e.tag.split("}")[1], []).append(e.text.strip())
+    return vals
+
+
+def manifest(alias, ptr):
+    for url in (f"{CDM}/iiif/2/{alias}:{ptr}/manifest.json", f"{CDM}/iiif/{alias}:{ptr}/manifest.json"):
+        r = S.get(url, timeout=60)
+        print(f"  IIIF {url}: HTTP {r.status_code}")
+        if r.ok:
+            j = r.json()
+            for m in (j.get("metadata") or [])[:40]:
+                print(f"    {json.dumps(m.get('label'))[:60]}: {json.dumps(m.get('value'))[:300]}")
+            seq = j.get("sequences") or []
+            canv = (seq[0].get("canvases") if seq else j.get("items")) or []
+            print(f"    canvases: {len(canv)}; first: {json.dumps(canv[0])[:300] if canv else ''}")
+            return
+
+
 for alias, name in SETS.items():
     print(f"\n===== {alias} {name}", flush=True)
-    try:
-        root = oai(verb="ListRecords", metadataPrefix="oai_dc", set=alias)
-    except Exception as e:  # noqa: BLE001
-        print("  FAILED", repr(e)); continue
-    tok = root.find(".//o:resumptionToken", NS)
-    print("  completeListSize:", tok.get("completeListSize") if tok is not None else "(one page)")
-    recs = root.findall(".//o:record", NS)
-    creators = {}
-    for rec in recs:
-        md = rec.find(".//o:metadata", NS)
-        if md is None:
-            continue
-        for e in md.iter("{%s}creator" % NS["dc"]):
-            creators[e.text] = creators.get(e.text, 0) + 1
-    print("  creators on page 1:", sorted(creators.items(), key=lambda x: -x[1])[:8])
-    ptr = None
-    for rec in recs[:200]:
-        md = rec.find(".//o:metadata", NS)
-        if md is None:
-            continue
-        vals = {}
-        for e in md:
-            if e.text and e.text.strip():
-                vals.setdefault(e.tag.split("}")[1], []).append(e.text.strip()[:220])
-        if len(vals.get("description", [""])[0]) > 40 or vals.get("subject"):
-            print("  ---", rec.findtext("o:header/o:identifier", "", NS))
-            for k, v in vals.items():
-                print(f"    {k}: {' | '.join(v)[:400]}")
-            m = re.search(r"/(\d+)$", rec.findtext("o:header/o:identifier", "", NS))
-            ptr = ptr or (m.group(1) if m else None)
-            if sum(1 for _ in range(1)) and len([1 for r in recs]) and ptr and vals.get("title") and 0:
-                break
-        if ptr and len(vals) > 3:
-            break
-    if ptr:
-        for url in (f"{CDM}/iiif/2/{alias}:{ptr}/manifest.json", f"{CDM}/iiif/{alias}:{ptr}/manifest.json", f"{CDM}/iiif/info/{alias}/{ptr}/manifest.json"):
-            try:
-                r = S.get(url, timeout=60)
-                print(f"  IIIF {url}: HTTP {r.status_code}")
-                if r.ok:
-                    j = r.json()
-                    for m in (j.get("metadata") or [])[:40]:
-                        print(f"    {json.dumps(m.get('label'))[:60]}: {json.dumps(m.get('value'))[:240]}")
-                    print("    sequences/items:", len(j.get("sequences") or j.get("items") or []))
-                    break
-            except Exception as e:  # noqa: BLE001
-                print("  IIIF failed", repr(e))
+    params, n, deleted, shown, kinds, creators, eaton, pages = {"verb": "ListRecords", "metadataPrefix": "oai_dc", "set": alias}, 0, 0, 0, Counter(), Counter(), [], 0
+    maxpages = 400 if alias == "p15324coll13" else 60
+    while params and pages < maxpages:
+        try:
+            root = page(params)
+        except Exception as e:  # noqa: BLE001
+            print("  FAILED", repr(e)); break
+        pages += 1
+        for rec in root.iterfind(".//o:record", NS):
+            n += 1
+            if rec.find("o:header", NS).get("status") == "deleted":
+                deleted += 1; continue
+            v = dc(rec)
+            kinds[(v.get("type") or ["?"])[0][:40]] += 1
+            for c in v.get("creator", []):
+                creators[c[:70]] += 1
+            ident = rec.findtext("o:header/o:identifier", "", NS)
+            if alias == "p15324coll13" and any("Eaton" in c for c in v.get("creator", [])):
+                eaton.append((ident, v))
+            if shown < 4 and (alias != "p15324coll13") and (v.get("description") or v.get("subject")):
+                shown += 1
+                print("  ---", ident)
+                for k, x in v.items():
+                    print(f"    {k}: {' | '.join(x)[:500]}")
+        tok = root.findtext(".//o:resumptionToken", "", NS)
+        params = {"verb": "ListRecords", "resumptionToken": tok} if tok else None
+    print(f"  records read: {n} ({deleted} deleted) in {pages} pages{' (stopped early)' if params else ''}")
+    print("  types:", kinds.most_common(8))
+    print("  creators:", creators.most_common(8))
+    if alias == "p15324coll13":
+        print(f"  Eaton records: {len(eaton)}")
+        for ident, v in eaton[:5]:
+            print("  ---", ident)
+            for k, x in v.items():
+                print(f"    {k}: {' | '.join(x)[:500]}")
+        sample = eaton[0][0] if eaton else ""
+    else:
+        sample = ident
+    m = re.search(r":([^:/]+)/(\d+)$", sample or "")
+    if m:
+        try:
+            manifest(m.group(1), m.group(2))
+        except Exception as e:  # noqa: BLE001
+            print("  IIIF failed", repr(e))
